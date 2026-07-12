@@ -22,21 +22,7 @@ STRIPE_LINK = "https://stripe.com"
 has_paid = st.sidebar.checkbox("🔓 I have a Premium Active Subscription", value=False)
 
 if not has_paid:
-    st.sidebar.markdown(f'''
-        <a href="{STRIPE_LINK}" target="_blank">
-            <button style="
-                background-color: #FF4B4B;
-                color: white;
-                border: none;
-                padding: 10px 20px;
-                border-radius: 5px;
-                cursor: pointer;
-                width: 100%;
-                font-weight: bold;">
-                💳 Subscribe for $29/Month
-            </button>
-        </a>
-    ''', unsafe_html=True)
+    st.sidebar.markdown(f'<a href="{STRIPE_LINK}" target="_blank"><button style="background-color: #FF4B4B; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; width: 100%; font-weight: bold;">💳 Subscribe for $29/Month</button></a>', unsafe_html=True)
     st.sidebar.warning("Please subscribe above and check the box to unlock the AI Scanner.")
 
 if has_paid:
@@ -103,4 +89,3 @@ if has_paid:
                     st.error(f"An processing error occurred: {str(e)}")
 else:
     st.info("🔒 The dashboard is locked. Use the sidebar to activate premium access.")
-  
